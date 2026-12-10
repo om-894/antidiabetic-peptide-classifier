@@ -195,7 +195,7 @@ REPLACE = {
      "negatives average +0.01, so they are a comparator set rather than an "
      "independent control. Charge and length are not separable across these "
      "eight peptides, which is why the charge reading is supported by the "
-     "weight sweep of Figure 6c rather than by the panel alone."),
+     "weight sweep of Figure S7 rather than by the panel alone."),
 }
 
 # Table 4 role cells, each its own paragraph
@@ -268,7 +268,10 @@ INSERT_AFTER = {
  "agrees at 2.19 Å. No model reaches the 2 Å criterion conventionally applied "
  "to peptide docking and the median across the 28 is 6.6 Å, so the ensemble as "
  "a whole is not near-native and only the scored cluster approaches it "
- "(Figure S8). The protocol therefore located and selected an approximately "
+ "(Figure 7). Backbone accuracy and the recognition contact move together "
+ "across the 28 models at Spearman ρ = 0.84, so the scored cluster is "
+ "near-native rather than near-native by chance. The protocol therefore "
+ "located and selected an approximately "
  "correct pose for the one peptide here whose bound structure is known, then "
  "scored it last of the eight. What fails in this panel is the scoring rather "
  "than the search. That also bears on the lead: since the protocol reproduces "
@@ -308,6 +311,67 @@ INSERT_AFTER = {
 }
 
 
+# --------------------------------------------------------------------------- #
+# IN-PARAGRAPH SUBSTITUTIONS: index -> [(old text, new text)]
+#
+# Promoting the pose comparison to the main text makes it Figure 7, so the two
+# figures after it move up one. These paragraphs are long and carry superscript
+# citations, so the new text is derived from the paragraph itself at build time
+# rather than retyped here, which keeps a renumber from quietly rewriting a
+# sentence.
+# --------------------------------------------------------------------------- #
+
+SUBSTITUTE = {
+    65:  [("Figure 7b", "Figure 8b")],
+    83:  [("Figure 7a", "Figure 8a")],
+    84:  [("(Figure 8)", "(Figure 9)")],
+    389: [("Figure 7.", "Figure 8.")],
+    391: [("Figure 8.", "Figure 9.")],
+}
+
+
+# --------------------------------------------------------------------------- #
+# NEW FIGURE: inserted after the given paragraph, image then caption
+# --------------------------------------------------------------------------- #
+
+FIG_PNG = ("/Users/olivermcquillan/antidiabetic-peptide-classifier/"
+           "figures/phase7_12_pose_vs_crystal.png")
+FIG_RID = "rId950"
+FIG_WIDTH = 5762625  # the width the other full-width figures already use
+
+FIGURE_AFTER = {
+    # after the Figure 6 caption, so the pose figure reads with Section 3.4
+    387: (FIG_RID, FIG_PNG, FIG_WIDTH,
+          "Figure 7. The docking protocol recovered an approximately correct "
+          "pose for the one peptide in the panel whose bound structure is "
+          "known, then scored it last of the eight. Diprotin A docked into "
+          "human DPP-IV and compared against 1WCY, the 2.2 Å structure of the "
+          "same peptide bound to the same enzyme. Each model's own receptor "
+          "chain is superposed on the crystal receptor over 726 shared Cα "
+          "atoms and that transform is applied to the peptide, so these are "
+          "ligand RMSDs in the receptor frame and the peptide is never fitted "
+          "to the reference. All 28 output models are shown rather than the "
+          "closest. (a) Backbone RMSD of every model, ordered. Dashed lines "
+          "mark the 2 Å criterion conventionally applied to peptide docking "
+          "and the 5 Å CAPRI medium-quality threshold, both drawn because the "
+          "result falls between them. The pose the reported score comes from "
+          "lies 2.17 Å from the crystallographic peptide, second closest of "
+          "the 28, while no model reaches 2 Å and the median is 6.6 Å, so "
+          "the ensemble as a whole is not near-native and only the scored "
+          "cluster approaches it. (b) The same models against how closely each "
+          "reproduces the Glu205/Glu206 recognition of the substrate amine, "
+          "measured from the free α-amino nitrogen, with the crystallographic "
+          "distance of 2.61 Å dashed. Backbone accuracy and recognition move "
+          "together across the ensemble at Spearman ρ = 0.84, so the scored "
+          "cluster is near-native rather than near-native by accident. 1WCY "
+          "models no covalency and is the fair comparator for that reason. The "
+          "comparison against 1NU8, trapped as a tetrahedral intermediate at "
+          "Ser630, agrees at 2.19 Å. One peptide is not a benchmark of the "
+          "protocol, so this supports a statement about this panel rather than "
+          "about the method in general."),
+}
+
+
 # new references, appended so nothing renumbers
 NEW_REFS = [
  "(50) Hiramatsu, H.; Yamamoto, A.; Kyono, K.; Higashiyama, Y.; Fukushima, C.; "
@@ -326,12 +390,69 @@ NEW_REFS = [
 ]
 
 
+def drawing(rid, png, width):
+    """An inline image at the given width, aspect taken from the file."""
+    from PIL import Image
+    w, h = Image.open(png).size
+    cy = int(width * h / w)
+    return ('<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+            f'<wp:extent cx="{width}" cy="{cy}"/>'
+            '<wp:effectExtent t="0" r="0" b="0" l="0"/>'
+            '<wp:docPr id="950" name="" descr="" title=""/>'
+            '<wp:cNvGraphicFramePr><a:graphicFrameLocks '
+            'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+            'noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:nvPicPr><pic:cNvPr id="0" name="" descr=""/><pic:cNvPicPr>'
+            '<a:picLocks noChangeAspect="1" noChangeArrowheads="1"/>'
+            '</pic:cNvPicPr></pic:nvPicPr><pic:blipFill>'
+            f'<a:blip r:embed="{rid}" cstate="none"/><a:srcRect/>'
+            '<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            '<pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/>'
+            f'<a:ext cx="{width}" cy="{cy}"/></a:xfrm>'
+            '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>')
+
+
+def figure_block(spec, img_ppr, cap_ppr, tracked, ids):
+    """The image paragraph and its caption, matching the figures around it."""
+    rid, png, width, cap = spec
+    art = drawing(rid, png, width)
+    if not tracked:
+        img = f"<w:p>{img_ppr}<w:r>{art}</w:r></w:p>"
+        return img + clean_inserted(cap, cap_ppr)
+    mark = (f'<w:rPr><w:ins w:id="{ids.next()}" w:author="{esc(AUTHOR)}" '
+            f'w:date="{DATE}"/></w:rPr>')
+    inner = re.sub(r'<w:rPr>.*?</w:rPr>', "", img_ppr, flags=re.S)
+    inner = (inner.replace("</w:pPr>", f"{mark}</w:pPr>") if inner
+             else f"<w:pPr>{mark}</w:pPr>")
+    img = (f"<w:p>{inner}<w:ins w:id=\"{ids.next()}\" "
+           f'w:author="{esc(AUTHOR)}" w:date="{DATE}">'
+           f"<w:r>{art}</w:r></w:ins></w:p>")
+    return img + inserted_paragraph(cap, cap_ppr, AUTHOR, DATE, ids)
+
+
 def apply(x, tracked, ref_index=None):
     """Return a revised document body, clean or tracked."""
     spans = [(m.start(), m.end(), m.group(0)) for m in PARA.finditer(x)]
 
+    # derive each renumbered paragraph from what is actually on the page
+    replace = dict(REPLACE)
+    for i, subs in SUBSTITUTE.items():
+        if i >= len(spans):
+            sys.exit(f"substitution target {i} is out of range")
+        text = ptext(spans[i][2])
+        for old, new in subs:
+            if text.count(old) != 1:
+                sys.exit(f"para {i}: {old!r} occurs {text.count(old)} times, "
+                         "expected exactly 1")
+            text = text.replace(old, new)
+        replace[i] = (ptext(spans[i][2]).lstrip()[:40], text)
+
     fails = []
-    for i, (expect, _) in REPLACE.items():
+    for i, (expect, _) in replace.items():
         if i >= len(spans) or not ptext(spans[i][2]).lstrip().startswith(expect):
             got = ptext(spans[i][2])[:70] if i < len(spans) else "<out of range>"
             fails.append(f"para {i}: expected {expect[:45]!r}, found {got!r}")
@@ -346,13 +467,13 @@ def apply(x, tracked, ref_index=None):
     if ref_index is not None:
         inserts.setdefault(ref_index, []).extend(NEW_REFS)
 
-    touched = sorted(set(REPLACE) | set(inserts))
+    touched = sorted(set(replace) | set(inserts) | set(FIGURE_AFTER))
     edits = []
     for i in touched:
         para = spans[i][2]
         out = para
-        if i in REPLACE:
-            new = REPLACE[i][1]
+        if i in replace:
+            new = replace[i][1]
             out = (tracked_paragraph(para, new, AUTHOR, DATE, ids) if tracked
                    else clean_paragraph(para, new))
         for text in inserts.get(i, []):
@@ -362,8 +483,16 @@ def apply(x, tracked, ref_index=None):
             ppr = m.group(0) if m else BODY_PPR
             out += (inserted_paragraph(text, ppr, AUTHOR, DATE, ids) if tracked
                     else clean_inserted(text, ppr))
+        if i in FIGURE_AFTER:
+            # the image copies the layout of the image above it, the caption
+            # the layout of the caption it follows
+            m = re.search(r'<w:pPr>.*?</w:pPr>', spans[i - 1][2], re.S)
+            img_ppr = m.group(0) if m else BODY_PPR
+            m = re.search(r'<w:pPr>.*?</w:pPr>', para, re.S)
+            cap_ppr = m.group(0) if m else BODY_PPR
+            out += figure_block(FIGURE_AFTER[i], img_ppr, cap_ppr, tracked, ids)
         edits.append((spans[i][0], spans[i][1], out))
 
     for start, end, text in sorted(edits, key=lambda e: -e[0]):
         x = x[:start] + text + x[end:]
-    return x
+    return x, len(replace)

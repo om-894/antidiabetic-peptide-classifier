@@ -6,7 +6,7 @@ concerns Table S7 and what was added to answer them.
 
   Reviewer 1a/1d  scopes the electrostatic-share sentence to this panel
   Reviewer 1d     adds Figure S7, the electrostatic-weight sweep
-  Reviewer 2      adds Figure S8, the docked Diprotin A against its crystals
+  Reviewer 2      is answered in the main text, by new Figure 7
   Reviewer 3      adds Table S16, the AutoDock Vina rescore
   audit           adds the restraint and clustering rows Table S7 omitted,
                   and points the Figure S3 caption at Table S7 as well as S6
@@ -241,24 +241,6 @@ CAP_S7FIG = (
  "Reproduced in phase7.10_electrostatic_weight_sweep.py."
 )
 
-CAP_S8FIG = (
- "Figure S8. The docking protocol recovered an approximately correct pose for "
- "the one panel peptide whose bound structure is known, then scored it last. "
- "Diprotin A is crystallised with human DPP-IV in 1WCY at 2.2 A, which models "
- "no covalency and is therefore the fair comparator, and in 1NU8 at 2.50 A as a "
- "tetrahedral intermediate at Ser630. Each docked model's own receptor chain is "
- "superposed on the crystal receptor over 726 shared CA atoms, that transform "
- "is applied to the peptide, then the peptide is compared where it lands, so "
- "these are ligand RMSDs in the receptor frame and the peptide is never fitted. "
- "All 28 output models are shown rather than the closest. Against 1WCY the "
- "scored pose lies 2.17 A from the crystallographic peptide in backbone RMSD, "
- "second closest of the 28, and places its free alpha-amino nitrogen 3.59 A "
- "from the Glu205 and Glu206 carboxylates against 2.61 A in the crystal. The "
- "comparison against 1NU8 agrees at 2.19 A. No model reaches the 2 A criterion "
- "conventionally applied to peptide docking and the median across the 28 is "
- "6.6 A, so the ensemble as a whole is not near-native and only the scored "
- "cluster approaches it. Reproduced in phase7.12_pose_vs_crystal.py."
-)
 
 
 def main():
@@ -306,9 +288,7 @@ def main():
 
     # 4. the two new figures, appended after Figure S6 so nothing renumbers
     figs = [("rId901", f"{REPO}/figures/phase7_10_weight_sweep_combined.png",
-             4.8, CAP_S7FIG, 901),
-            ("rId902", f"{REPO}/figures/phase7_12_pose_vs_crystal.png",
-             6.0, CAP_S8FIG, 902)]
+             4.8, CAP_S7FIG, 901)]
     block = ""
     rels_add = ""
     for rid, png, wide, cap, n in figs:
@@ -343,14 +323,7 @@ def main():
         if not mm:
             sys.exit(f"contents anchor not found: {after[:50]!r}")
         x = x[:mm.end()] + contents_line(line) + x[mm.end():]
-    # S8 goes after the S7 line just inserted
-    mm = re.search(r'<w:p(?: [^>]*)?>(?:(?!</w:p>).)*?'
-                   + re.escape("Figure S7. The ordering of the docked panel")
-                   + r'(?:(?!</w:p>).)*?</w:p>', x, re.S)
-    x = x[:mm.end()] + contents_line(
-        "Figure S8. The docked Diprotin A pose against its crystal structures"
-    ) + x[mm.end():]
-    print("added 3 contents lines")
+    print("added 2 contents lines")
 
     open(doc, "w", encoding="utf-8").write(x)
 

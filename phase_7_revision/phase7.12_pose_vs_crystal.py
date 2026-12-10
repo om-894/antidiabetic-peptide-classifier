@@ -211,8 +211,14 @@ def compare(ref):
     return rows
 
 
-def figure(rows, ref):
-    """Backbone RMSD of every model, with the scored pose marked."""
+def figure(rows, ref, draft=False):
+    """Backbone RMSD of every model, with the scored pose marked.
+
+    A draft only. The figure that goes in the paper is built in
+    figures.ipynb, so the two cannot drift apart over one PNG.
+    """
+    if not draft:
+        return
     plt.rcParams.update({"font.family": "sans-serif",
                          "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
                          "font.size": 8})
@@ -227,25 +233,25 @@ def figure(rows, ref):
 
     # both criteria, because the result sits between them and quoting either
     # one alone would misrepresent it
-    for y, label in ((2.0, "2 A, strict peptide-docking success criterion"),
-                     (5.0, "5 A, CAPRI medium-quality ligand RMSD")):
+    for y, label in ((2.0, "2 Å, strict peptide-docking success criterion"),
+                     (5.0, "5 Å, CAPRI medium-quality ligand RMSD")):
         ax.axhline(y, color=GREY, linewidth=0.9, linestyle="--")
         ax.annotate(label, xy=(len(v) - 0.4, y), xytext=(-2, 3),
                     textcoords="offset points", ha="right",
                     fontsize=6.2, color=GREY,
                     bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
-    ax.annotate(f"pose the reported score\ncomes from, {v[i]:.2f} A",
+    ax.annotate(f"pose the reported score\ncomes from, {v[i]:.2f} Å",
                 xy=(i, v[i]), xytext=(10, 14), textcoords="offset points",
                 fontsize=6.2, color=C_REF, linespacing=1.2,
                 arrowprops=dict(arrowstyle="-", color=C_REF, linewidth=0.7))
     ax.set_xlabel(f"Output models, ordered by RMSD (n = {len(v)})")
-    ax.set_ylabel(f"Backbone RMSD to {ref['id']} (A)")
+    ax.set_ylabel(f"Backbone RMSD to {ref['id']} (Å)")
     ax.set_xticks([])
     ax.set_ylim(0, max(v) * 1.12)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.tight_layout()
-    path = f"{FIG}/phase7_12_pose_vs_crystal.png"
+    path = f"{FIG}/phase7_12_pose_vs_crystal_draft.png"
     fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
     print(f"  wrote {os.path.relpath(path, REPO)}")
@@ -299,9 +305,10 @@ def main():
             "  rejected, so what fails here is the scoring rather than the search.",
             "",
         ]
-        if pdb_id == "1WCY":
-            figure(rows, ref)
 
+    # the figure is drawn in figures.ipynb, which owns
+    # figures/phase7_12_pose_vs_crystal.png. this script produces the numbers
+    # that cell reads, so one dataset has one drawing
     with open(f"{OUT}/phase7_12_pose_vs_crystal.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(allrows[0]))
         w.writeheader()

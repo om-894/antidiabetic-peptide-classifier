@@ -87,8 +87,24 @@ def main():
             n_last = rev.ptext([m.group(0) for m in rev.PARA.finditer(x)][ref_i])
             print(f"last reference is paragraph {ref_i}: {n_last[:40]!r}")
 
-        x = rev.apply(x, tracked=tracked, ref_index=ref_i)
+        x, n_rep = rev.apply(x, tracked=tracked, ref_index=ref_i)
         open(doc, "w", encoding="utf-8").write(x)
+
+        # the new figure needs its bytes in the package and a relationship to
+        # reach them, which the document XML alone cannot carry
+        for rid, png, _w, _cap in rev.FIGURE_AFTER.values():
+            shutil.copy(png, os.path.join(folder, "word", "media",
+                                          os.path.basename(png)))
+            rels = os.path.join(folder, "word", "_rels", "document.xml.rels")
+            r = open(rels, encoding="utf-8").read()
+            if rid not in r:
+                r = r.replace("</Relationships>",
+                              f'<Relationship Id="{rid}" Type="http://schemas'
+                              '.openxmlformats.org/officeDocument/2006/'
+                              'relationships/image" '
+                              f'Target="media/{os.path.basename(png)}"/>'
+                              "</Relationships>")
+                open(rels, "w", encoding="utf-8").write(r)
 
         name = (f"ADP_manuscript_JCIM_4th_draft{'_tracked' if tracked else ''}"
                 f".docx")
@@ -96,8 +112,9 @@ def main():
         n_ins = len(re.findall(r'<w:ins[ >]', x))
         n_del = len(re.findall(r'<w:del[ >]', x))
         n_new = sum(len(v) for v in rev.INSERT_AFTER.values()) + len(rev.NEW_REFS)
-        print(f"{name}: {len(rev.REPLACE)} paragraphs revised, "
-              f"{n_new} inserted, {n_ins} insertion marks, {n_del} deletion marks")
+        print(f"{name}: {n_rep} paragraphs revised, {n_new} inserted, "
+              f"{len(rev.FIGURE_AFTER)} figure(s) added, "
+              f"{n_ins} insertion marks, {n_del} deletion marks")
 
 
 if __name__ == "__main__":

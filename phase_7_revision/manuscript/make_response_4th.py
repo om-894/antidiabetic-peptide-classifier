@@ -87,8 +87,9 @@ def build():
     para(d, "We thank the reviewer for three comments that all land on the "
             "docking section, which is where the manuscript was weakest. Each "
             "is reproduced in italics below with the change made beneath it. "
-            "Section and table numbers refer to the revised manuscript. Two new "
-            "supporting figures (S7, S8) and one new supporting table (S16) "
+            "Section and table numbers refer to the revised manuscript. "
+            "One new main-text figure (Figure 7), one new "
+            "supporting figure (S7) and one new supporting table (S16) "
             "carry the new analyses. Every number in them is produced by a "
             "named script that reads the deposited files, so nothing is "
             "transcribed by hand. The marked copy of the manuscript is uploaded "
@@ -107,7 +108,8 @@ def build():
         "no new docking (new Figure S7, Section 3.4).",
         "The docked Diprotin A pose is compared against its two experimental "
         "structures, 1WCY and 1NU8, which adds the pose-validation control the "
-        "submitted version lacked (new Figure S8, Sections 2.6 and 3.4).",
+        "submitted version lacked (new main-text Figure 7, Sections 2.6 "
+        "and 3.4).",
         "All 252 water-refined poses are rescored with AutoDock Vina (new "
         "Table S16, Section 3.4).",
         "The corresponding author's email now appears on the first page, as "
@@ -213,13 +215,17 @@ def build():
         "against 1NU8 agrees at 2.19 A. Against that, no model reaches the 2 A "
         "criterion conventionally applied to peptide docking and the median "
         "across the 28 is 6.6 A, so the ensemble as a whole is not near-native "
-        "and only the scored cluster approaches it. The protocol therefore "
+        "and only the scored cluster approaches it. Backbone accuracy and the "
+        "Glu205/Glu206 recognition contact move together across the 28 models "
+        "at Spearman 0.84, so the scored cluster is near-native rather than "
+        "near-native by chance. The protocol therefore "
         "found and selected an approximately correct pose for the one peptide "
         "in the panel whose bound structure is known, then scored that peptide "
         "last of the eight. What fails in this panel is the scoring rather than "
         "the search, which is a sharper statement of the paper's argument than "
-        "the submitted version could make. This is new Figure S8, with the "
-        "protocol in Methods 2.6 and the result in Section 3.4.",
+        "the submitted version could make. This is new main-text Figure 7, with "
+        "the protocol in Methods 2.6 and the result in Section 3.4. The two "
+        "figures that followed it are renumbered 8 and 9.",
 
         "Inhibition mechanism. We agree, and we make no mechanistic claim. This "
         "is a computational study with no assay, so a substrate-concentration "
