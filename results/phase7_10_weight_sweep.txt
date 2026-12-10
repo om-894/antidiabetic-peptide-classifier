@@ -1,0 +1,80 @@
+Ranking of the docked panel as a function of the electrostatic weight.
+
+HADDOCK's water-refinement score is
+   1.0 E_vdw + w E_elec + 1.0 E_desolv + 0.1 E_AIR
+with w = 0.2 as the published default. Every energy below is the
+deposited best-cluster mean, so this re-weights the published numbers
+rather than redocking anything.
+
+w = 0.00
+   1. FVAPFPEVF      -91.78   charge -1.00   Tier-1 lead
+   2. IPAVF          -59.07   charge -0.01   reference inhibitor
+   3. CAND3348       -55.24   charge -1.07   Tier-2 lead
+   4. CAND3554       -33.11   charge -1.97   Tier-2 lead
+   5. Diprotin A     -29.30   charge -0.01   reference inhibitor
+   6. SSKDRLRR       -14.66   charge +2.99   model-rejected comparator  *
+   7. GRADR          -13.53   charge +0.99   model-rejected comparator  *
+   8. RRRLNKHEE       -4.45   charge +2.03   model-rejected comparator  *
+
+w = 0.05
+   1. FVAPFPEVF      -93.87   charge -1.00   Tier-1 lead
+   2. CAND3348       -61.92   charge -1.07   Tier-2 lead
+   3. IPAVF          -61.24   charge -0.01   reference inhibitor
+   4. CAND3554       -40.34   charge -1.97   Tier-2 lead
+   5. Diprotin A     -31.74   charge -0.01   reference inhibitor
+   6. SSKDRLRR       -27.24   charge +2.99   model-rejected comparator  *
+   7. GRADR          -25.30   charge +0.99   model-rejected comparator  *
+   8. RRRLNKHEE      -20.05   charge +2.03   model-rejected comparator  *
+
+w = 0.10
+   1. FVAPFPEVF      -95.96   charge -1.00   Tier-1 lead
+   2. CAND3348       -68.60   charge -1.07   Tier-2 lead
+   3. IPAVF          -63.40   charge -0.01   reference inhibitor
+   4. CAND3554       -47.57   charge -1.97   Tier-2 lead
+   5. SSKDRLRR       -39.81   charge +2.99   model-rejected comparator  *
+   6. GRADR          -37.08   charge +0.99   model-rejected comparator  *
+   7. RRRLNKHEE      -35.65   charge +2.03   model-rejected comparator  *
+   8. Diprotin A     -34.19   charge -0.01   reference inhibitor
+
+w = 0.20   <-- published default
+   1. FVAPFPEVF     -100.14   charge -1.00   Tier-1 lead
+   2. CAND3348       -81.96   charge -1.07   Tier-2 lead
+   3. IPAVF          -67.74   charge -0.01   reference inhibitor
+   4. RRRLNKHEE      -66.84   charge +2.03   model-rejected comparator  *
+   5. SSKDRLRR       -64.97   charge +2.99   model-rejected comparator  *
+   6. CAND3554       -62.03   charge -1.97   Tier-2 lead
+   7. GRADR          -60.63   charge +0.99   model-rejected comparator  *
+   8. Diprotin A     -39.08   charge -0.01   reference inhibitor
+
+w = 0.30
+   1. FVAPFPEVF     -104.32   charge -1.00   Tier-1 lead
+   2. RRRLNKHEE      -98.03   charge +2.03   model-rejected comparator  *
+   3. CAND3348       -95.32   charge -1.07   Tier-2 lead
+   4. SSKDRLRR       -90.12   charge +2.99   model-rejected comparator  *
+   5. GRADR          -84.18   charge +0.99   model-rejected comparator  *
+   6. CAND3554       -76.49   charge -1.97   Tier-2 lead
+   7. IPAVF          -72.08   charge -0.01   reference inhibitor
+   8. Diprotin A     -43.97   charge -0.01   reference inhibitor
+
+w = 0.50
+   1. RRRLNKHEE     -160.42   charge +2.03   model-rejected comparator  *
+   2. SSKDRLRR      -140.42   charge +2.99   model-rejected comparator  *
+   3. GRADR         -131.28   charge +0.99   model-rejected comparator  *
+   4. CAND3348      -122.05   charge -1.07   Tier-2 lead
+   5. FVAPFPEVF     -112.67   charge -1.00   Tier-1 lead
+   6. CAND3554      -105.40   charge -1.97   Tier-2 lead
+   7. IPAVF          -80.75   charge -0.01   reference inhibitor
+   8. Diprotin A     -53.76   charge -0.01   reference inhibitor
+
+Summary.
+  The three model-rejected comparators hold ranks [6, 7, 8] with the
+  electrostatic term switched off, [4, 5, 7] at the published default and
+  [1, 2, 3] at w = 0.50.
+  They overtake Diprotin A, a documented inhibitor, between w = 0.072 and 0.095,
+  all below the default. They draw level with IPAVF between w = 0.203 and 0.237,
+  which straddles the default.
+
+  The ordering within the panel is therefore set by the electrostatic
+  weight rather than being a stable property of the poses. This is a
+  decomposition of an empirical score across eight peptides and is not
+  a measurement of docking behaviour in general.

@@ -1,0 +1,27 @@
+Rescoring the HADDOCK poses with AutoDock Vina.
+
+No docking search was run. Vina's function carries no explicit
+Coulomb term, so this asks whether the comparators keep their
+advantage once electrostatics are absent rather than down-weighted.
+
+peptide       role                          HADDOCK     Vina  Vina/atom
+FVAPFPEVF     Tier-1 lead                    -100.1    -5.46     -0.073
+CAND3348      Tier-2 lead                     -82.0    -2.65     -0.015
+IPAVF         reference inhibitor             -67.7    -5.54     -0.146
+RRRLNKHEE     model-rejected comparator       -66.8    -2.78     -0.032
+SSKDRLRR      model-rejected comparator       -65.0    -3.21     -0.046
+CAND3554      Tier-2 lead                     -62.0    -1.70     -0.007
+GRADR         model-rejected comparator       -60.6    -4.48     -0.115
+Diprotin A    reference inhibitor             -39.1    -4.77     -0.207
+
+HADDOCK order: FVAPFPEVF > CAND3348 > IPAVF > RRRLNKHEE > SSKDRLRR > CAND3554 > GRADR > Diprotin A
+Vina order:    IPAVF > FVAPFPEVF > Diprotin A > GRADR > SSKDRLRR > RRRLNKHEE > CAND3348 > CAND3554
+
+comparator ranks under HADDOCK: [4, 5, 7]
+comparator ranks under Vina:    [4, 5, 6]
+
+Spearman, HADDOCK against Vina total      rho = +0.143 (p = 0.736)
+Spearman, HADDOCK against Vina per atom   rho = -0.286 (p = 0.493)
+
+n = 8, so the correlation is indicative rather than a measurement.
+Neither score is read as a binding affinity.

@@ -1,0 +1,45 @@
+Docked Diprotin A against its crystal structures.
+
+Each model's own receptor chain is superposed on the crystal receptor
+over shared CA atoms, that transform is applied to the docked peptide,
+then the peptide is compared where it lands. The peptide itself is never
+fitted, so these are ligand RMSDs in the receptor frame.
+
+Reference 1WCY: Diprotin A bound to human DPP-IV, chain C. 28 models compared.
+  receptor superposition over 726 CA atoms, RMSD 0.84 to 0.92 A
+
+  backbone RMSD   best 2.15   median 6.63   worst 9.37 A
+  within 2.0 A (strict peptide criterion): 0 of 28
+  within 5.0 A (CAPRI medium quality):     5 of 28
+
+  The pose the reported score comes from, cluster2_1.pdb:
+    backbone RMSD        2.17 A, ranking 2 of 28
+    heavy-atom RMSD      3.03 A
+    N-terminus to Glu205/Glu206   3.59 A, against 2.61 A in the crystal
+    N-terminus to Ser630 OG       8.90 A, against 7.47 A in the crystal
+
+  So the protocol selected a near-native pose for this peptide and
+  reproduced the Glu205/Glu206 recognition of the substrate amine,
+  while placing it outside the strict 2 A criterion. The same protocol
+  scored this peptide last of the eight, below three the classifier
+  rejected, so what fails here is the scoring rather than the search.
+
+Reference 1NU8: Diprotin A bound to human DPP-IV, chain D. 28 models compared.
+  receptor superposition over 726 CA atoms, RMSD 0.56 to 0.64 A
+
+  backbone RMSD   best 2.11   median 6.57   worst 9.10 A
+  within 2.0 A (strict peptide criterion): 0 of 28
+  within 5.0 A (CAPRI medium quality):     5 of 28
+
+  The pose the reported score comes from, cluster2_1.pdb:
+    backbone RMSD        2.19 A, ranking 2 of 28
+    heavy-atom RMSD      2.85 A
+    N-terminus to Glu205/Glu206   3.59 A, against 2.50 A in the crystal
+    N-terminus to Ser630 OG       8.90 A, against 7.05 A in the crystal
+
+  So the protocol selected a near-native pose for this peptide and
+  reproduced the Glu205/Glu206 recognition of the substrate amine,
+  while placing it outside the strict 2 A criterion. The same protocol
+  scored this peptide last of the eight, below three the classifier
+  rejected, so what fails here is the scoring rather than the search.
+

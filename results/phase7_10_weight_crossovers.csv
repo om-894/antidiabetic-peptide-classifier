@@ -1,0 +1,16 @@
+comparator,other,other_role,w_crossover,within_0_to_1,below_default
+RRRLNKHEE,FVAPFPEVF,Tier-1 lead,0.3232,yes,no
+RRRLNKHEE,CAND3348,Tier-2 lead,0.2848,yes,no
+RRRLNKHEE,IPAVF,reference inhibitor,0.2034,yes,no
+RRRLNKHEE,CAND3554,Tier-2 lead,0.1712,yes,yes
+RRRLNKHEE,Diprotin A,reference inhibitor,0.0945,yes,yes
+SSKDRLRR,FVAPFPEVF,Tier-1 lead,0.3677,yes,no
+SSKDRLRR,CAND3348,Tier-2 lead,0.3442,yes,no
+SSKDRLRR,IPAVF,reference inhibitor,0.2133,yes,no
+SSKDRLRR,CAND3554,Tier-2 lead,0.1725,yes,yes
+SSKDRLRR,Diprotin A,reference inhibitor,0.0722,yes,yes
+GRADR,FVAPFPEVF,Tier-1 lead,0.4039,yes,no
+GRADR,CAND3348,Tier-2 lead,0.4094,yes,no
+GRADR,IPAVF,reference inhibitor,0.237,yes,no
+GRADR,CAND3554,Tier-2 lead,0.2154,yes,no
+GRADR,Diprotin A,reference inhibitor,0.0845,yes,yes
